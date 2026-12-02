@@ -23,17 +23,21 @@ const path = require("path")
 // console.log(path.extname(__dirname))
 
 //!4)join() -- join the path segments
-console.log(path.join("C:","Users","Admin","Desktop","Node","index.js"))
-console.log(path.join("C:","Users","Admin","Desktop","Node","index.js",".."))
-console.log(path.join("C:","Users","Admin","Desktop","Node","index.js","."))
-console.log(path.join("C:", "Users", "Admin", "Desktop", "Node", "index.js", "..", ".."))
+// console.log(path.join("C:","Users","Admin","Desktop","Node","index.js"))
+// console.log(path.join("C:","Users","Admin","Desktop","Node","index.js",".."))
+// console.log(path.join("C:","Users","Admin","Desktop","Node","index.js","."))
+// console.log(path.join("C:", "Users", "Admin", "Desktop", "Node", "index.js", "..", ".."))
 
 //!5)normalize() -- convert irregular path to regular path
-console.log(path.normalize("E:/private/girlfriend/photos/img.jpg"))
-console.log(path.normalize("E:///private//girlfriend//photos/img.jpg"))
-console.log(path.win32.normalize("E:///private//girlfriend//photos/img.jpg"))
-console.log(path.posix.normalize("E:///private//girlfriend//photos/img.jpg"))
+// console.log(path.normalize("E:/private/girlfriend/photos/img.jpg"))
+// console.log(path.normalize("E:///private//girlfriend//photos/img.jpg"))
+// console.log(path.win32.normalize("E:///private//girlfriend//photos/img.jpg"))
+// console.log(path.posix.normalize("E:///private//girlfriend//photos/img.jpg"))
 
 //!6)parse() -- converts path into object
 console.log(path.parse("E:/private/girlfriend/photos/img.jpg"))
 console.log(path.parse(__filename))
+console.log(path.parse(__filename).ext)
+console.log(path.parse(__filename).name)
+console.log(path.parse(__filename).dir)
+console.log(path.parse(__filename).root)
