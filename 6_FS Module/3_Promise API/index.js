@@ -1,22 +1,22 @@
-import fs from "fs/promises"
+// import fs from "fs/promises"
 
 //!mkdir()
 
 //*Example 1:
-try {
-  await fs.mkdir("D://Weekend")
-  console.log("Folder Created Successfully 🥳")
-} catch (error) {
-  console.log(error)
-}
+// try {
+//   await fs.mkdir("D://Weekend")
+//   console.log("Folder Created Successfully 🥳")
+// } catch (error) {
+//   console.log(error)
+// }
 
 //*Example 2:
-try {
-  await fs.mkdir("D://Weeday/Monday", { recursive: true })
-  console.log("Folder Created Successfully 🥳")
-} catch (error) {
-  console.log(error)
-}
+// try {
+//   await fs.mkdir("D://Weeday/Monday", { recursive: true })
+//   console.log("Folder Created Successfully 🥳")
+// } catch (error) {
+//   console.log(error)
+// }
 
 //!2)readdir()
 // try {
