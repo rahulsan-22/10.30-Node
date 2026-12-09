@@ -49,8 +49,8 @@ let myUrl = new URL("https://www.teabreak.com:8080/product/powder/chai/?search=c
 // console.log(myUrl.searchParams.values()) //{ 'chai', '250' }
 
 //!toString() vs toJSON()
-console.log(typeof myUrl)
-console.log(myUrl.toString())
-console.log(typeof myUrl.toString())
-console.log(myUrl.toJSON())
-console.log(typeof myUrl.toJSON())
+// console.log(typeof myUrl)
+// console.log(myUrl.toString())
+// console.log(typeof myUrl.toString())
+// console.log(myUrl.toJSON())
+// console.log(typeof myUrl.toJSON())
