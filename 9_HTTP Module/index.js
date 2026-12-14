@@ -54,19 +54,79 @@ import http from "http";
 
 
 //!Routing and URL Module
+// import { URL } from "url"
+// const server = http.createServer((req, res) => {
+//   const myURL = new URL(req.url, `http://${req.headers.host}`)
+//   console.log(myURL)
+//   if (myURL.pathname === "/") {
+//     res.writeHead(200, "OK", { "content-type": "text/html" })
+//     res.end("<h1>Home Page</h1>")
+//   } else if (myURL.pathname === "/product") {
+//     if (req.url === "/product") {
+//       res.writeHead(200, "OK", { "content-type": "text/html" })
+//       return res.end("<h1>ALL PRODUCTS</h1>")
+//     }
+//     if (myURL.searchParams.get("category") === "phone") {
+//       res.writeHead(200, "OK", { "content-type": "text/html" })
+//       return res.end("<h1>Mobiles Page</h1>")
+//     } else if (myURL.searchParams.get("category") === "watches") {
+//       res.writeHead(200, "OK", { "content-type": "text/html" })
+//       return res.end("<h1>Watches Page</h1>")
+//     } else {
+//       res.writeHead(404, "NOT FOUND", { "content-type": "text/html" })
+//       return res.end(`<h1>${myURL.searchParams.get("category")} Not Found</h1>`)
+//     }
+//   } else {
+//     res.writeHead(404, "Not Found", { "content-type": "text/html" })
+//     res.end(`${req.url} Not Found`)
+//   }
+// })
+// server.listen(5000, () => {
+//   console.log("Server running on port : 5000")
+// })
+
+//!Serving Pages
+import fs from "fs"
 const server = http.createServer((req, res) => {
   if (req.url === "/") {
-    res.writeHead(200, "OK", { "content-type": "text/html" })
-    res.end("<h1>Home Page</h1>")
+    fs.readFile("./public/index.html", (error, data) => {
+      if (error) {
+        console.log(error);
+        return;
+      }
+      res.writeHead(200, "OK", { "content-type": "text/html" })
+      res.end(data)
+    })
   }
-  else if (myURL.pathname === "/student") {
-    res.writeHead(200, "OK", { "content-type": "text/html" })
-    res.end("<h1>Student Page</h1>")
+  else if (req.url === "/about") {
+    fs.readFile("./public/about.html", (error, data) => {
+      if (error) {
+        console.log(error);
+        return;
+      }
+      res.writeHead(200, "OK", { "content-type": "text/html" })
+      res.end(data)
+    })
+  } else if (req.url === "/contact") {
+    fs.readFile("./public/contact.html", (error, data) => {
+      if (error) {
+        console.log(error);
+        return;
+      }
+      res.writeHead(200, "OK", { "content-type": "text/html" })
+      res.end(data)
+    })
   } else {
-    res.writeHead(404, "Not Found", { "content-type": "text/html" })
-    res.end(`<h1>${req.url} Not Page</h1>`)
+    fs.readFile("./public/404.html", (error, data) => {
+      if (error) {
+        console.log(error);
+        return;
+      }
+      res.writeHead(404, "NOT FOUND", { "content-type": "text/html" })
+      res.end(data)
+    })
   }
 })
-server.listen(1234, () => {
-  console.log("Server running on port : 1234")
+server.listen(8000, () => {
+  console.log("Server running on port : 8000")
 })
